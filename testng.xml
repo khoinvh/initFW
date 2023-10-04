@@ -1,0 +1,7 @@
+<suite name="MySuite">
+    <test name="MyTest">
+        <classes>
+            <class name="test"/>
+        </classes>
+    </test>
+</suite>
