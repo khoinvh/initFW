@@ -1,18 +1,28 @@
 package com.basefw.ulti;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class BaseLog {
 
-    private static final Log LOGGER = LogFactory.getLog(BaseLog.class);
+    private static final Logger LOGGER = LogManager.getLogger();
 
     private enum Type{
         CHECK, ACTION, DEBUG, INFO, ERROR, WEB_CONSOLE
     }
 
     private static void log(Type type, String content){
-        LOGGER.info("[" + type.toString() + "]" + content);
+        switch (type){
+            case DEBUG:
+                LOGGER.debug("[" + type + "] " + content);
+                break;
+            case ACTION:
+                LOGGER.error("[" + type + "] " + content);
+            default:
+                LOGGER.info("[" + type + "] " + content);
+                break;
+
+        }
     }
 
     public static void check(String content) {log(Type.CHECK, content);}
@@ -26,5 +36,7 @@ public class BaseLog {
     public static void error(String content) {log(Type.ERROR, content);}
 
     public static void webConsole(String content) {log(Type.WEB_CONSOLE, content);}
+
+    public static void step(String content) {log(Type.INFO, "Step "+content);}
 
 }

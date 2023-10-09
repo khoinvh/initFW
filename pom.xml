@@ -29,13 +29,12 @@
             <artifactId>selenium-java</artifactId>
             <version>4.13.0</version>
         </dependency>
-
-        <!-- https://mvnrepository.com/artifact/commons-logging/commons-logging -->
         <dependency>
-            <groupId>commons-logging</groupId>
-            <artifactId>commons-logging</artifactId>
-            <version>1.2</version>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.14.1</version> <!-- You may need to adjust the version -->
         </dependency>
+
 
 
     </dependencies>
