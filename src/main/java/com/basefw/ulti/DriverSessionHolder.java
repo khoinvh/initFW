@@ -1,9 +1,10 @@
 package com.basefw.ulti;
 
-import com.basefw.basefw2.selenium.Grid;
+import com.basefw.basefw2.selenium.util.Grid;
 import com.basefw.tests.AbstractWebDriverTestCase.WebDriverKind;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.Point;
 import org.openqa.selenium.WebDriver;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -19,9 +20,9 @@ public class DriverSessionHolder {
         String manhinh = System.getenv("manhinh");
         if (manhinh!=null){
             if (manhinh.toUpperCase().startsWith("P"))
-                LOGGER.info("Phai");
+                webDriver.manage().window().setPosition(new Point(1900, 700));
             else if (manhinh.toUpperCase().startsWith("T"))
-                LOGGER.info("Trai");
+                webDriver.manage().window().setPosition(new Point(-1900, 700));
         }
     }
 

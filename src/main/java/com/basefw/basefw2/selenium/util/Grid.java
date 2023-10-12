@@ -1,4 +1,4 @@
-package com.basefw.basefw2.selenium;
+package com.basefw.basefw2.selenium.util;
 
 import java.net.URL;
 

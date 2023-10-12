@@ -1,9 +1,7 @@
 package com.basefw.ulti;
 
-import com.basefw.basefw2.selenium.Grid;
+import com.basefw.basefw2.selenium.util.Grid;
 import com.basefw.tests.AbstractWebDriverTestCase.WebDriverKind;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 
 public class DriverSession {
