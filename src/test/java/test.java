@@ -9,6 +9,7 @@ public class test {
         BaseLog.check("1. Go to Google.com");
         BaseLog.debug("1. Go to Google.com");
         BaseLog.action("1. Go to Google.com");
+        BaseLog.warn("1. Go to Google.com");
 
     }
 }

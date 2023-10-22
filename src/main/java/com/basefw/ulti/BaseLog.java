@@ -8,7 +8,7 @@ public class BaseLog {
     private static final Logger LOGGER = LogManager.getLogger();
 
     private enum Type{
-        CHECK, ACTION, DEBUG, INFO, ERROR, WEB_CONSOLE
+        CHECK, ACTION, DEBUG, INFO, ERROR, WEB_CONSOLE, WARN
     }
 
     private static void log(Type type, String content){
@@ -16,8 +16,12 @@ public class BaseLog {
             case DEBUG:
                 LOGGER.debug("[" + type + "] " + content);
                 break;
-            case ACTION:
+            case ERROR:
                 LOGGER.error("[" + type + "] " + content);
+                break;
+            case WARN:
+                LOGGER.warn("[" + type + "] " + content);
+                break;
             default:
                 LOGGER.info("[" + type + "] " + content);
                 break;
@@ -34,6 +38,8 @@ public class BaseLog {
     public static void info(String content) {log(Type.INFO, content);}
 
     public static void error(String content) {log(Type.ERROR, content);}
+
+    public static void warn(String content) {log(Type.WARN, content);}
 
     public static void webConsole(String content) {log(Type.WEB_CONSOLE, content);}
 
