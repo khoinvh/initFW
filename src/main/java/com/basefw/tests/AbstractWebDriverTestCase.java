@@ -6,16 +6,14 @@ import com.basefw.ulti.BaseLog;
 import com.basefw.ulti.DriverSession;
 import com.basefw.ulti.DriverSessionHolder;
 import io.github.bonigarcia.wdm.WebDriverManager;
-import org.assertj.core.description.Description;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
-import org.testng.annotations.Test;
 
 import java.time.Duration;
-import java.util.concurrent.TimeUnit;
+import java.util.Random;
 
 public class AbstractWebDriverTestCase {
 
@@ -23,14 +21,16 @@ public class AbstractWebDriverTestCase {
 
     @BeforeTest
     public void beforeTest(){
+        BaseLog.info("Running before test at " +this.getClass().getName());
         initDriver();
-        BaseLog.info("123");
     }
 
     @AfterTest
-    public void b(){
-        BaseLog.info("quit");
+    public void afterTest(){
+        BaseLog.info("Running after test at " +this.getClass().getName());
+        quitDriver();
     }
+
 
     private void initDriver(){
         final DriverSession currentDriverSession = DriverSessionHolder.getDriverSession();
@@ -77,7 +77,28 @@ public class AbstractWebDriverTestCase {
     }
 
     private String getDriverSessionIdentifier(){
-        return "123"; //set operator later;
+        Random rand = new Random();
+        int randomNumber = rand.nextInt(900) + 100;
+        return String.valueOf(randomNumber); //set operator later;
+    }
+
+    private void quitDriver(){
+        try {
+            fetchStatusAndExistingSessions();
+            DriverSessionHolder.quitDriver();
+        }catch ( final WebDriverException couldNotQuitWebDriverException){
+            BaseLog.warn("Could not quit web driver "+ couldNotQuitWebDriverException);
+        }finally {
+            DriverSessionHolder.reset();
+        }
+    }
+
+    private void fetchStatusAndExistingSessions(){
+        try{
+            BaseLog.info("Fetch remote executor status");
+        } catch (Exception e){
+            BaseLog.warn(String.format("Could not get session on %s", ""));
+        }
     }
 
     public enum WebDriverKind{

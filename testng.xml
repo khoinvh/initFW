@@ -1,8 +1,12 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
-<suite name="MySuite">
-    <test name="MyTest">
+<suite thread-count="10" verbose="1" name="MySuiteTest" parallel="methods">
+    <test name="MyTestTest">
         <classes>
             <class name="test"/>
+                <methods>
+                    <include name="test1"  />
+                    <include name="test2"  />
+                </methods>
         </classes>
     </test>
 </suite>
