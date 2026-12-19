@@ -29,6 +29,8 @@ public class SecureAreaPage extends BasePage {
     @Step("Log out")
     public LoginPage logout() {
         logoutButton.click();
+        // wait until we have left this page, otherwise the old flash message can still be read
+        logoutButton.waitLib().waitForNotDisplay();
         return new LoginPage();
     }
 }
