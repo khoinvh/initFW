@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- 100 generated sample tests (scripts/generate_sample_tests.py): varied durations, about 10% fail.
+     For trying sharding, Grid and reports at scale:  ./run-tests.sh -Dsuite=testng-sample.xml -Dheadless=true -->
+<suite name="Sample 100" parallel="methods" thread-count="4" verbose="1">
+    <listeners>
+        <listener class-name="com.basefw.listeners.TestAnnotationTransformer"/>
+    </listeners>
+    <test name="Sample 100">
+        <packages>
+            <package name="com.demo.generated"/>
+        </packages>
+    </test>
+</suite>

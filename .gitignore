@@ -1,3 +1,10 @@
-.idea
-target/
+.idea/
 *.iml
+.vscode/
+target/
+allure-results/
+allure-report/
+.DS_Store
+.allure/
+allure-history/
+reports/

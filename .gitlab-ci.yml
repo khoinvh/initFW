@@ -1,0 +1,28 @@
+# GitLab CI: runs the suite against a Selenium standalone Chrome service.
+stages: [test]
+
+ui-tests:
+  stage: test
+  image: maven:3.9-eclipse-temurin-17
+  services:
+    - name: selenium/standalone-chrome:4.55
+      alias: selenium
+  variables:
+    SUITE: testng.xml
+    MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+    SE_NODE_MAX_SESSIONS: "4"
+    SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+  cache:
+    paths: [.m2/repository]
+  script:
+    - mvn -B test -Dsuite=$SUITE -Dbrowser=chrome -Dremote.url=http://selenium:4444
+  after_script:
+    - mvn -B allure:report || true
+  artifacts:
+    when: always
+    paths:
+      - target/site/allure-maven-plugin
+      - target/screenshots
+      - target/logs
+    reports:
+      junit: target/surefire-reports/TEST-*.xml

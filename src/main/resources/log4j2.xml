@@ -1,13 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Console shows INFO and up; target/logs/test.log keeps DEBUG for troubleshooting. Thread name helps read parallel runs. -->
 <Configuration status="WARN">
+    <Properties>
+        <Property name="pattern">%d{HH:mm:ss.SSS} %-5level [%t] %msg%n</Property>
+    </Properties>
     <Appenders>
         <Console name="Console" target="SYSTEM_OUT">
-            <PatternLayout pattern="&lt;%d{YYYY-MM-dd HH:mm:ss.SS}&gt; &lt;%-5level&gt; %logger{36} - %msg%n" />
+            <PatternLayout pattern="${pattern}"/>
+            <ThresholdFilter level="INFO"/>
         </Console>
+        <File name="File" fileName="target/logs/test.log" append="false">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] %logger{1} - %msg%n"/>
+        </File>
     </Appenders>
     <Loggers>
-        <Root level="debug">
-            <AppenderRef ref="Console" />
+        <Logger name="BaseFW" level="debug"/>
+        <!-- Selenium / HTTP client internals are noisy -->
+        <Logger name="org.openqa.selenium" level="warn"/>
+        <Logger name="io.netty" level="warn"/>
+        <Logger name="org.asynchttpclient" level="warn"/>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
         </Root>
     </Loggers>
 </Configuration>
